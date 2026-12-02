@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1524">
+<title>Recon Loan Pre-Check</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#152033;--muted:#65738a;--line:#e3e9f1;--accent:#1768e8;--accent2:#0d4fc0;--good:#16824a;--warn:#a66a00;--bad:#b42332;--shadow:0 12px 32px rgba(18,39,75,.08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:760px;margin:auto;padding:18px 14px 42px}.hero{background:linear-gradient(135deg,#0d1524,#19365d);color:#fff;border-radius:22px;padding:24px 20px;margin-bottom:16px}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;font-weight:800}.hero h1{margin:7px 0 5px;font-size:26px;line-height:1.2}.hero p{margin:0;color:#d5e3f8;font-size:14px}.badge{display:inline-flex;margin-top:14px;padding:6px 10px;border-radius:999px;background:#193f70;color:#dceaff;font-size:12px;font-weight:700}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.section-title{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:18px}.num{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#eaf1ff;color:var(--accent);font-weight:800;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#34445c}input,select,textarea{width:100%;border:1px solid #d7e0eb;border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(23,104,232,.12)}.hint{color:var(--muted);font-size:12px;margin-top:5px}.checkrow{display:flex;align-items:flex-start;gap:10px;padding:9px 0}.checkrow input{width:18px;height:18px;margin-top:3px;flex:none}.checkrow label{font-weight:500;margin:0}.summary{background:#f3f7ff;border:1px solid #dbe7fb;border-radius:14px;padding:14px;margin-top:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:white;border:1px solid #e0e9f6;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:19px;display:block;margin-top:3px}.meter{height:9px;background:#e3eaf3;border-radius:9px;overflow:hidden;margin-top:12px}.meter span{display:block;height:100%;width:0;background:var(--good);transition:width .2s}.status{font-size:13px;font-weight:700;margin-top:8px}.notice{background:#fff8e8;border:1px solid #f0dfb6;color:#755300;padding:12px;border-radius:12px;font-size:12px}.btn{border:0;background:var(--accent);color:white;padding:14px 16px;border-radius:13px;font:inherit;font-weight:800;width:100%;cursor:pointer;margin-top:10px}.btn:hover{background:var(--accent2)}.btn:disabled{opacity:.5;cursor:not-allowed}.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.hidden{display:none}@media(max-width:520px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:23px}.card{padding:15px}.wrap{padding:12px 11px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><div class="brand">Recon Car • Customer Pre-Check</div><h1>Loan Profile Check</h1><p>Isi maklumat ringkas supaya kami boleh bantu semak bajet kereta dan persediaan pembiayaan anda.</p><div class="badge">Percuma • Anggaran awal sahaja</div></header>
+  <form id="loanForm">
+    <section class="card"><h2 class="section-title"><span class="num">1</span>Maklumat pelanggan</h2><div class="grid">
+      <div class="field full"><label for="name">Nama penuh *</label><input id="name" name="name" autocomplete="name" required placeholder="Nama seperti dalam IC"></div>
+      <div class="field"><label for="phone">Nombor telefon *</label><input id="phone" name="phone" type="tel" required placeholder="01X-XXXXXXX"></div>
+      <div class="field"><label for="age">Umur *</label><input id="age" name="age" type="number" min="18" max="75" required placeholder="Contoh: 30"></div>
+      <div class="field"><label for="marital">Status</label><select id="marital"><option value="">Pilih</option><option>Bujang</option><option>Berkahwin</option><option>Lain-lain</option></select></div>
+      <div class="field"><label for="dependents">Bilangan tanggungan</label><input id="dependents" type="number" min="0" placeholder="0"></div>
+    </div></section>
+    <section class="card"><h2 class="section-title"><span class="num">2</span>Pekerjaan & pendapatan</h2><div class="grid">
+      <div class="field"><label for="employment">Jenis pekerjaan *</label><select id="employment" required><option value="">Pilih</option><option>Kerajaan</option><option>Swasta - Permanent</option><option>Swasta - Contract</option><option>Self-employed / Business</option><option>Freelancer / Gig</option><option>Lain-lain</option></select></div>
+      <div class="field"><label for="workyears">Tempoh bekerja *</label><select id="workyears" required><option value="">Pilih</option><option>Kurang 6 bulan</option><option>6 bulan – 1 tahun</option><option>1 – 2 tahun</option><option>Lebih 2 tahun</option></select></div>
+      <div class="field full"><label for="company">Nama syarikat / bisnes</label><input id="company" placeholder="Nama majikan (jika berkenaan)"></div>
+      <div class="field"><label for="gross">Jumlah pendapatan kasar bulanan (RM) *</label><input id="gross" type="number" min="0" step="0.01" required placeholder="0"></div>
+      <div class="field"><label for="net">Gaji bersih / masuk bank (RM) *</label><input id="net" type="number" min="0" step="0.01" required placeholder="0"></div>
+      <div class="field"><label for="basic">Gaji basic (RM)</label><input id="basic" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div class="field"><label for="commission">Komisen / allowance (RM)</label><input id="commission" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div class="field"><label for="salarybank">Bank gaji</label><input id="salarybank" placeholder="Contoh: Maybank"></div>
+      <div class="field"><label for="epf">Ada EPF? (jika applicable)</label><select id="epf"><option value="">Pilih</option><option>Ya</option><option>Tidak</option><option>Tak applicable</option></select></div>
+    </div></section>
+    <section class="card"><h2 class="section-title"><span class="num">3</span>Komitmen bulanan</h2><div class="grid">
+      <div class="field"><label for="carloan">Loan kereta (RM)</label><input id="carloan" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="motor">Motor (RM)</label><input id="motor" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="personal">Personal loan (RM)</label><input id="personal" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="house">Housing loan (RM)</label><input id="house" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="card">Credit card monthly commitment (RM)</label><input id="card" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="ptptn">PTPTN (RM)</label><input id="ptptn" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field full"><label for="other">Komitmen lain (RM)</label><input id="other" type="number" min="0" step="0.01" value="0"></div>
+    </div></section>
+    <section class="card"><h2 class="section-title"><span class="num">4</span>Rekod kredit (jawapan berdasarkan pengetahuan anda)</h2><div class="grid">
+      <div class="field"><label for="ccris">Pernah semak CCRIS?</label><select id="ccris"><option value="">Pilih</option><option>Ya</option><option>Belum</option></select></div>
+      <div class="field"><label for="ctos">Pernah semak CTOS?</label><select id="ctos"><option value="">Pilih</option><option>Ya</option><option>Belum</option></select></div>
+      <div class="field"><label for="late">Ada bayaran lewat / tertunggak?</label><select id="late"><option value="">Pilih</option><option>Tiada</option><option>Ada</option><option>Tak pasti</option></select></div>
+      <div class="field"><label for="bankruptcy">Pernah ada isu bankrap / tindakan undang-undang?</label><select id="bankruptcy"><option value="">Pilih</option><option>Tiada</option><option>Ada</option><option>Tak pasti</option></select></div>
+    </div><p class="hint">Tak perlu masukkan nombor IC atau kongsi laporan kredit dalam borang ini.</p></section>
+    <section class="card"><h2 class="section-title"><span class="num">5</span>Kereta yang anda cari</h2><div class="grid">
+      <div class="field"><label for="budget">Budget harga kereta (RM) *</label><input id="budget" type="number" min="0" required placeholder="Contoh: 90000"></div>
+      <div class="field"><label for="deposit">Deposit tersedia (RM)</label><input id="deposit" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="tenure">Tempoh loan pilihan</label><select id="tenure"><option value="9">9 tahun</option><option value="7">7 tahun</option><option value="5">5 tahun</option><option value="3">3 tahun</option></select></div>
+      <div class="field"><label for="rate">Kadar flat anggaran (% setahun)</label><input id="rate" type="number" min="0" step="0.1" value="3.5"></div>
+      <div class="field full"><label for="carwanted">Model / jenis kereta (jika ada)</label><input id="carwanted" placeholder="Contoh: Toyota Harrier, Honda Civic, SUV"></div>
+      <div class="field full"><label for="notes">Maklumat tambahan (optional)</label><textarea id="notes" rows="3" placeholder="Trade-in, target installment, bila nak beli, dll."></textarea></div>
+    </div>
+    <div class="summary"><div class="stats"><div class="stat"><small>Anggaran installment*</small><strong id="inst">RM0</strong></div><div class="stat"><small>Anggaran DSR selepas loan*</small><strong id="dsr">—</strong></div></div><div class="meter"><span id="meter"></span></div><div class="status" id="status">Masukkan pendapatan dan komitmen untuk lihat anggaran.</div><p class="hint">*Kiraan ilustrasi sahaja, bukan kadar bank atau jaminan kelulusan. Kiraan installment guna kaedah flat-rate anggaran.</p></div>
+    </section>
+    <section class="card"><h2 class="section-title"><span class="num">6</span>Persetujuan & penghantaran</h2><div class="checkrow"><input type="checkbox" id="consent" required><label for="consent">Saya bersetuju maklumat yang saya isi digunakan untuk tujuan perbincangan awal, semakan bajet dan pre-screening pembiayaan kereta. Saya faham ini bukan jaminan kelulusan bank. *</label></div><div class="notice">Borang ini tidak menyimpan data pada website. Apabila tekan butang, WhatsApp akan dibuka dengan mesej yang anda isi untuk dihantar kepada salesman. Anda boleh semak mesej dahulu sebelum menekan Send.</div><button class="btn" type="submit">Hantar maklumat melalui WhatsApp</button></section>
+  </form>
+  <div class="footer">Recon Loan Pre-Check • Initial assessment only • Your information is shared only when you press Send in WhatsApp</div>
+</div>
+<script>
+// IMPORTANT: Replace this with the salesman's WhatsApp number in international format, digits only.
+// Malaysia example: 60123456789 (do not use +, spaces, or hyphens)
+const SALES_WHATSAPP = "601XXXXXXXXX";
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR',maximumFractionDigits:0}).format(n||0);
+const val=id=>Number($(id).value||0);
+function calculate(){
+  const income=val('net');
+  const commitments=['carloan','motor','personal','house','card','ptptn','other'].reduce((s,id)=>s+val(id),0);
+  const principal=Math.max(0,val('budget')-val('deposit'));
+  const years=Number($('tenure').value||9), rate=val('rate')/100;
+  const installment=years>0?principal*(1+rate*years)/(years*12):0;
+  const dsr=income>0?(commitments+installment)/income*100:null;
+  $('inst').textContent=money(installment);
+  $('dsr').textContent=dsr===null?'—':dsr.toFixed(1)+'%';
+  const meter=$('meter'), status=$('status');
+  if(dsr===null){meter.style.width='0%';status.textContent='Masukkan gaji bersih untuk lihat anggaran DSR.';return;}
+  meter.style.width=Math.min(100,Math.max(0,dsr))+'%';
+  if(dsr<=40){meter.style.background='#16824a';status.textContent='Anggaran komitmen relatif rendah (indikator awal sahaja).';}
+  else if(dsr<=60){meter.style.background='#d48b00';status.textContent='Anggaran komitmen sederhana — semak kelayakan dan bajet dengan teliti.';}
+  else{meter.style.background='#b42332';status.textContent='Anggaran komitmen tinggi — pertimbangkan harga kereta lebih rendah atau deposit lebih besar.';}
+}
+function money(n){return new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR',maximumFractionDigits:0}).format(n||0)}
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',calculate));
+$('loanForm').addEventListener('submit',e=>{
+ e.preventDefault(); if(!$('loanForm').reportValidity()) return;
+ if(!/^60\d{8,11}$/.test(SALES_WHATSAPP)){alert('Salesman: sila edit nombor WhatsApp SALES_WHATSAPP dalam fail HTML sebelum share link.');return;}
+ const income=val('net'), commitments=['carloan','motor','personal','house','card','ptptn','other'].reduce((s,id)=>s+val(id),0), principal=Math.max(0,val('budget')-val('deposit')), years=Number($('tenure').value), rate=val('rate')/100, inst=principal*(1+rate*years)/(years*12), dsr=income>0?(commitments+inst)/income*100:0;
+ const fields=[['Nama', $('name').value],['Telefon', $('phone').value],['Umur', $('age').value],['Status', $('marital').value||'-'],['Tanggungan', $('dependents').value||'-'],['Pekerjaan', $('employment').value],['Tempoh bekerja', $('workyears').value],['Majikan', $('company').value||'-'],['Pendapatan kasar',money(val('gross'))],['Gaji bersih',money(income)],['Basic',money(val('basic'))],['Komisen/allowance',money(val('commission'))],['Bank gaji', $('salarybank').value||'-'],['EPF', $('epf').value||'-'],['Komitmen sedia ada',money(commitments)],['  Kereta',money(val('carloan'))],['  Motor',money(val('motor'))],['  Personal loan',money(val('personal'))],['  Rumah',money(val('house'))],['  Kad kredit',money(val('card'))],['  PTPTN',money(val('ptptn'))],['  Lain-lain',money(val('other'))],['CCRIS', $('ccris').value||'-'],['CTOS', $('ctos').value||'-'],['Tunggakan', $('late').value||'-'],['Bankrap/undang-undang', $('bankruptcy').value||'-'],['Budget kereta',money(val('budget'))],['Deposit',money(val('deposit'))],['Loan tenure',years+' tahun'],['Kadar flat anggaran',rate*100+'%'],['Model pilihan', $('carwanted').value||'-'],['Anggaran installment',money(inst)],['Anggaran DSR',dsr.toFixed(1)+'%'],['Nota', $('notes').value||'-']];
+ const text='*RECON CAR LOAN PRE-CHECK*\n\n'+fields.map(([k,v])=>k+': '+v).join('\n')+'\n\n_Saya bersetuju maklumat ini dihantar untuk semakan awal. Ini bukan jaminan kelulusan bank._';
+ window.open('https://wa.me/'+SALES_WHATSAPP+'?text='+encodeURIComponent(text),'_blank');
+});
+calculate();
+</script>
+</body>
+</html>
