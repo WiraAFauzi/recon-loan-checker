@@ -89,11 +89,14 @@ function calculate(){
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',calculate));
 $('loanForm').addEventListener('submit',e=>{
  e.preventDefault(); if(!$('loanForm').reportValidity()) return;
- if(!/^60\d{8,11}$/.test(SALES_WHATSAPP)){alert('Salesman: sila edit nombor WhatsApp SALES_WHATSAPP dalam fail HTML sebelum share link.');return;}
+ const whatsappNumber = String(SALES_WHATSAPP).replace(/\D/g, '');
+ if(!/^60\d{8,11}$/.test(whatsappNumber)){alert('Nombor WhatsApp salesman tidak sah. Sila semak SALES_WHATSAPP dalam fail HTML.');return;}
  const income=val('net'), commitments=['carloan','motor','personal','house','card','ptptn','other'].reduce((s,id)=>s+val(id),0), principal=Math.max(0,val('budget')-val('deposit')), years=Number($('tenure').value), rate=val('rate')/100, inst=principal*(1+rate*years)/(years*12), dsr=income>0?(commitments+inst)/income*100:0;
  const fields=[['Nama', $('name').value],['Telefon', $('phone').value],['Umur', $('age').value],['Status', $('marital').value||'-'],['Tanggungan', $('dependents').value||'-'],['Pekerjaan', $('employment').value],['Tempoh bekerja', $('workyears').value],['Majikan', $('company').value||'-'],['Pendapatan kasar',money(val('gross'))],['Gaji bersih',money(income)],['Basic',money(val('basic'))],['Komisen/allowance',money(val('commission'))],['Bank gaji', $('salarybank').value||'-'],['EPF', $('epf').value||'-'],['Komitmen sedia ada',money(commitments)],['  Kereta',money(val('carloan'))],['  Motor',money(val('motor'))],['  Personal loan',money(val('personal'))],['  Rumah',money(val('house'))],['  Kad kredit',money(val('card'))],['  PTPTN',money(val('ptptn'))],['  Lain-lain',money(val('other'))],['CCRIS', $('ccris').value||'-'],['CTOS', $('ctos').value||'-'],['Tunggakan', $('late').value||'-'],['Bankrap/undang-undang', $('bankruptcy').value||'-'],['Budget kereta',money(val('budget'))],['Deposit',money(val('deposit'))],['Loan tenure',years+' tahun'],['Kadar flat anggaran',rate*100+'%'],['Model pilihan', $('carwanted').value||'-'],['Anggaran installment',money(inst)],['Anggaran DSR',dsr.toFixed(1)+'%'],['Nota', $('notes').value||'-']];
  const text='*RECON CAR LOAN PRE-CHECK*\n\n'+fields.map(([k,v])=>k+': '+v).join('\n')+'\n\n_Saya bersetuju maklumat ini dihantar untuk semakan awal. Ini bukan jaminan kelulusan bank._';
- window.open('https://wa.me/'+SALES_WHATSAPP+'?text='+encodeURIComponent(text),'_blank');
+ const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(text);
+ const waWindow = window.open(whatsappUrl, '_blank');
+ if (!waWindow) { window.location.href = whatsappUrl; }
 });
 calculate();
 </script>
